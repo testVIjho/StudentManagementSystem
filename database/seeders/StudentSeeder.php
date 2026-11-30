@@ -12,10 +12,6 @@ class StudentSeeder extends Seeder
      */
     public function run(): void
     {
-       Student::create([
-        'name'=>'NewName',
-        'age'=>22,
-        'email'=>'test@gmail.com',
-       ]);
+    Student::factory()->count(2)->create();
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CourseController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Pdo\Firebird;
@@ -26,3 +27,4 @@ return redirect()->back();
 
 
 Route::resource('/student',StudentController::class);
+Route::resource('/course',CourseController::class);

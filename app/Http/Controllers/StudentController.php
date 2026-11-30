@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class StudentController extends Controller
 {
@@ -12,7 +13,9 @@ class StudentController extends Controller
      */
     public function index()
     {
-        $students = Student::all();
+        // $students = Student::all();
+        //its called query builder  its a way to buid query using php and laravel 
+        $students = DB::table(('students'))->get();
         return view('student.index',compact('students'));
     }
 
@@ -36,15 +39,69 @@ class StudentController extends Controller
      ]);
 
      Student::create($validated);
+     //another way to insert the student using query builder
+     // DB::table(('students'))->insert($validated);
+     
      return redirect()->route('student.index')->with('success',"Student Created Successfully");
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Student $student)
+    public function show()
     {
-        //
+    //    $students =  DB::table('students')->select('id','name','age')->get();
+        // $students = DB::table('students')->where('id',1)->get();
+        // $students = DB::table('students')->where ('email','jhones@gmail.com')->get();
+        // $students = DB::table('students')->where ('email','!=','jhones@gmail.com')->get();
+        // it is the way to use And condition
+    //  $students = DB::table(('students'))->where('age',5)->where('email','sasti@gmail.com')->get();
+        // it is the way to use Or condition
+    // $students = DB::table(('students'))->where('age',5)->orWhere('email','testing@gmail.com')->get();
+    
+    // $students = DB::table(('students'))->where('name','like','D%')->get();
+
+    // it is the  way to insert multiple data using query builder
+
+    // DB::table(('students'))->insert([
+    //     ['name'=>'Test2',
+    //     'age'=>7,
+    //     'email'=>'test2@gmail.com'],
+    //     [
+    //     'name'=>'Test3',
+    //     'age'=>7,
+    //     'email'=>'test3@gmail.com'
+    //     ]
+    // ]);
+
+    //it is the way to update the data using query builder
+    // DB::table(('students'))->where('id',6)->update([
+    //     'age'=>40
+    // ]);
+     
+    // it is the way to delete the data using query builder
+    // DB::table(('students'))->where('id',30)->delete();
+
+    // $students = DB::table(('students'))->get();
+    // $studentID = DB::table(('students'))->latest('id')->first();
+    // return $studentID;
+    // $exist = DB::table('students')->where('id',30)->exists();
+    // return $exist;
+    // $students = DB::table(('students'))->orderBy('id','desc')->get();
+    // return view('student.queryBuild',compact('students'));
+
+    // it is the way to join the two table using query builder
+    // $students = DB::table('students')->join('courses','students.course_id','=','courses.id')
+    // ->select('students.id','students.name as student','students.email','courses.name as course')->get();
+
+    // it is the way to join the two table using query builder with left join
+    // $students = DB::table("students")->leftJoin('courses','students.course_id','=','courses.id')->
+    // select('students.id','students.name as student','students.email','courses.name as course')->get();
+
+    $students = DB::table('students')->rightJoin('courses','students.course_id','=','courses.id')
+    ->select('students.id','students.name as student','students.email','courses.name as course')->get();
+    return view('student.report',compact('students'));
+
     }
 
     /**
@@ -53,6 +110,9 @@ class StudentController extends Controller
     public function edit($id)
     {
         $student = Student::findOrFail($id);
+        //it a another way to find the student using query builder
+        // $student = DB::table(('students'))->where('id',$id)->first();
+        // abort_if(!$student,404);
         return view('student.edit',compact('student'));
     }
 
@@ -68,6 +128,8 @@ class StudentController extends Controller
        ]);
        $student = Student::findOrFail($id);  //find the post
        $student->update($validated);   // Update the post with new
+       //another way to update the student using query builder
+        // DB::table(('students'))->where('id',$id)->update($validated);
        return redirect()->route('student.index')->with('success','Student Updated Successfully');
     }
 
@@ -76,9 +138,11 @@ class StudentController extends Controller
      */
     public function destroy($id)
     {
-        $student = Student::findOrFail($id);   //find the post
-        $student->delete();   //delete the post
+        // $student = Student::findOrFail($id);   //find the post
+        // $student->delete();   //delete the post
 
+        //another way to delete the student using query builder
+        DB::table('students')->where('id',$id)->delete();
         return redirect()->route('student.index')->with('success','Student Deleted Successfully');
         
     }
