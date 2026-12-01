@@ -98,9 +98,13 @@ class StudentController extends Controller
     // $students = DB::table("students")->leftJoin('courses','students.course_id','=','courses.id')->
     // select('students.id','students.name as student','students.email','courses.name as course')->get();
 
-    $students = DB::table('students')->rightJoin('courses','students.course_id','=','courses.id')
-    ->select('students.id','students.name as student','students.email','courses.name as course')->get();
-    return view('student.report',compact('students'));
+    // it is the way to join the two table using query builder with right join
+    // $students = DB::table('students')->rightJoin('courses','students.course_id','=','courses.id')
+    // ->select('students.id','students.name as student','students.email','courses.name as course')->get();
+    // return view('student.report',compact('students'));
+
+    $students = DB::table('students')->count();
+    return $students;
 
     }
 

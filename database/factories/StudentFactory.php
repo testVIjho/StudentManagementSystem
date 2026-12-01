@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Student;
+use App\Models\Course;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,7 +21,9 @@ class StudentFactory extends Factory
         return [
             "name"=>fake()->name(),
             "age"=>fake()->numberBetween(22,46),
-            "email"=>fake()->unique()->safeEmail()
-            ];
+            "email"=>fake()->unique()->safeEmail(),
+            "marks"=>fake()->numberBetween(0,100),
+            "course_id"=>Course::factory()
+        ];
     }
 }
