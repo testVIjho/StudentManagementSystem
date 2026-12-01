@@ -103,8 +103,37 @@ class StudentController extends Controller
     // ->select('students.id','students.name as student','students.email','courses.name as course')->get();
     // return view('student.report',compact('students'));
 
-    $students = DB::table('students')->count();
-    return $students;
+    // $students = DB::table('students')->count();
+    // return $students;
+
+    //   $students = DB::table('students')->
+    // select(
+    //     'course_id',
+    //     DB::raw('COUNT(*) as total_students'),
+    //     DB::raw('AVG(marks) as average_marks'),
+        
+    // )->groupBy('course_id')->get();
+    // dd($students);
+
+    }
+
+    public function report()
+    {
+    // $students = DB::table('students')->
+    // select(
+    //     'course_id',
+    //     DB::raw('COUNT(*) as total_students'),
+    //     DB::raw('AVG(marks) as average_marks'),
+        
+    // )->groupBy('course_id')->get();
+    // dd($students);
+
+    $students = DB::table('students')
+    ->join('courses','students.course_id','=','courses.id')
+    ->select('students.id','students.name as student','students.email','courses.name as course','students.marks')
+    ->orderBy('students.id','asc')
+    ->paginate(10);
+    return view ('student.report',compact('students'));
 
     }
 

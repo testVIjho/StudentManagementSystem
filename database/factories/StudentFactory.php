@@ -23,7 +23,7 @@ class StudentFactory extends Factory
             "age"=>fake()->numberBetween(22,46),
             "email"=>fake()->unique()->safeEmail(),
             "marks"=>fake()->numberBetween(0,100),
-            "course_id"=>Course::factory()
+            "course_id"=>Course::inRandomOrder()->value('id'),
         ];
     }
 }

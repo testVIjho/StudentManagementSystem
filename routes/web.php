@@ -25,6 +25,6 @@ return redirect()->back();
 
 })->name('formsubmitted');
 
-
+Route::get('/student/report',[StudentController::class,'report'])->name('student.report');
 Route::resource('/student',StudentController::class);
 Route::resource('/course',CourseController::class);

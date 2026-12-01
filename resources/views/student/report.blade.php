@@ -14,6 +14,7 @@
                 <th>Name</th>
                 <th>Email</th>
                 <th>Course</th>
+                <th>Marks</th>
 
     </tr>
 </thead>
@@ -24,12 +25,13 @@
     <td>{{$student->student}}</td>
     <td>{{$student->email}}</td>
     <td>{{$student->course}}</td>
+    <td>{{$student->marks}}</td>
 </tr>
 
     @endforeach
 </tbody>
 </table>
+{{$students->links()}}
 </div>
 @endsection
-
 
