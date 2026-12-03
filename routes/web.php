@@ -17,6 +17,7 @@ Route::post('/formsubmitted',function(Request $request){
 // $data = $request->has('UserName');
 // $data = $request->filled('UserName');
 // $data = $request->missing('UserName');
+//Testing Git Commit
 $request->validate([
     'UserName'=>'required|min:4|max:10',
     'email'=>'required|min:15|min:30'
