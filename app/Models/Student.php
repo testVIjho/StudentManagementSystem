@@ -9,4 +9,8 @@ class Student extends Model
 {
     use HasFactory;
     protected $fillable = ['name','age','email','marks'];
+    // protected $guarded = ['name'];
+    // if you fill the Guaded peroperty you cannot add or
+    //  update the data of that property in the database.
+    //  but if you fill the fillable property you can add or update the data of that property in the database
 }

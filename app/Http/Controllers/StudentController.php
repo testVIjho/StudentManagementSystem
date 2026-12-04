@@ -128,15 +128,33 @@ class StudentController extends Controller
     // )->groupBy('course_id')->get();
     // dd($students);
 
-    $students = DB::table('students')
-    ->join('courses','students.course_id','=','courses.id')
-    ->select('students.id','students.name as student','students.email','courses.name as course','students.marks')
-    ->orderBy('students.id','asc')
-    ->paginate(10);
-    return view ('student.report',compact('students'));
-
+    //
+    // $students = DB::table('students')
+    // ->join('courses','students.course_id','=','courses.id')
+    // ->select('students.id','students.name as student','students.email','courses.name as course','students.marks')
+    // ->orderBy('students.id','asc')
+    // ->paginate(10);
+    // return view ('student.report',compact('students'));
+    $students = Student::find(1);
+    dd($students);
     }
+    public function filter(Request $request)
+    {
+        // $students = Student::where('age','>',40)->orderBy('age','asc')->get();
+        // dd($students);
 
+        $students = Student::query()->orderBy('id','asc')
+        ->join('courses','students.course_id','=','courses.id')
+        ->select('students.*','courses.name as course_name')
+        ->when($request->name,function($query) use ($request){
+        $query->where('students.name','like','%'.$request->name.'%');
+        })
+  
+        ->when($request->age,function ($query) use ($request){
+            $query->where('students.age','>=',$request->age);
+        })->latest()->paginate(10)->withQueryString();
+          return view('student.filter',compact('students'));
+    }
     /**
      * Show the form for editing the specified resource.
      */
