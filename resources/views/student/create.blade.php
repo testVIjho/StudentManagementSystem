@@ -8,7 +8,7 @@
     <div class="card shadow">
         <div class="card-body">
 
-            <h2 class="text-primary">User Form</h2>
+            <h2 class="text-primary">Student Form</h2>
 
             <form action="{{ route('student.store') }}" method="POST">
                 @csrf

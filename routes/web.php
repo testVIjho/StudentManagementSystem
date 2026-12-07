@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Pdo\Firebird;
 use App\http\Controllers\StudentController;
+use App\http\Controllers\UserController;
 
 
 
@@ -30,3 +31,5 @@ Route::get('/student/report',[StudentController::class,'report'])->name('student
 Route::get('/student/filter',[StudentController::class,'filter'])->name('student.filter');
 Route::resource('/student',StudentController::class);
 Route::resource('/course',CourseController::class);
+
+Route::get('/user',[UserController::class,'index'])->name('users.index');

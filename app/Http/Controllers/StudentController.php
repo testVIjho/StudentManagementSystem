@@ -158,7 +158,7 @@ class StudentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(int $id)
     {
         $student = Student::findOrFail($id);
         //it a another way to find the student using query builder
@@ -170,7 +170,7 @@ class StudentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
        $validated = $request->validate([
         'name'=>'required',
@@ -187,7 +187,7 @@ class StudentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(int $id)
     {
         // $student = Student::findOrFail($id);   //find the post
         // $student->delete();   //delete the post
