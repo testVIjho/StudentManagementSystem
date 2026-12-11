@@ -32,4 +32,5 @@ Route::get('/student/filter',[StudentController::class,'filter'])->name('student
 Route::resource('/student',StudentController::class);
 Route::resource('/course',CourseController::class);
 
-Route::get('/user',[UserController::class,'index'])->name('users.index');
+Route::resource('/user',UserController::class);
+

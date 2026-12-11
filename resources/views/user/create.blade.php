@@ -61,6 +61,38 @@
                         </div>
                     @enderror
                 </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        class="form-control @error('phone') is-invalid @enderror"
+                        value="{{ old('phone') }}"
+                    >
+
+                    @error('phone')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Date Of Birth</label>
+
+                    <input
+                        type="date"
+                        name="date_of_birth"
+                        class="form-control @error('date_of_birth') is-invalid @enderror"
+                        value="{{ old('date_of_birth') }}"
+                    >
+
+                    @error('date_of_birth')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
 
                 <button class="btn btn-primary">
                     Submit
